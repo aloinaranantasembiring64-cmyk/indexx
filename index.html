@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web Aloina Rananata Sembiring</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    :root{
+      --sea-1:#0b3d59;
+      --sea-2:#126a88;
+      --accent:#9be7ff;
+      --bubble:#c7f0ff;
+      --card-bg: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.08);
+      --glass-2: rgba(255,255,255,0.04);
+      --text:#eaf6ff;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--sea-1),var(--sea-2));color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    .wrap{max-width:1100px;margin:32px auto;padding:20px}
+
+    /* ---------- HERO ---------- */
+    header{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
+    .profile-card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:16px;padding:18px;backdrop-filter: blur(6px);box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+    .avatar{width:260px;height:260px;border-radius:16px;overflow:hidden;border:6px solid rgba(255,255,255,0.06);display:block;margin:0 auto;background:linear-gradient(180deg,var(--bubble),transparent);position:relative}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .change-photo{display:flex;justify-content:center;margin-top:10px}
+    .btn{background:var(--accent);color:#063144;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .meta{padding:6px 0;text-align:center}
+    .meta h1{margin:6px 0 2px;font-size:20px}
+    .meta p{margin:0;color:rgba(234,246,255,0.8)}
+
+    /* ---------- CONTENT ---------- */
+    .content{display:flex;flex-direction:column;gap:18px}
+    .card{background:var(--card-bg);padding:16px;border-radius:12px;border:1px solid var(--glass-2)}
+    .verse{font-size:18px;line-height:1.45}
+
+    /* ---------- MOVING TEXT (CSS animation) ---------- */
+    .marquee{overflow:hidden;position:relative;height:34px;border-radius:8px}
+    .marquee p{white-space:nowrap;display:inline-block;padding-left:100%;animation:marq 12s linear infinite;font-weight:700}
+    @keyframes marq{from{transform:translateX(0)} to{transform:translateX(-100%)}}
+
+    /* ---------- BUBBLES ---------- */
+    .sea{position:fixed;inset:0;pointer-events:none}
+    .bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.25));opacity:0.6;mix-blend-mode:screen;filter:blur(2px)}
+
+    /* create many bubbles with different sizes via pseudo classes */
+    /* We'll generate with JS for randomness */
+
+    /* ---------- SOCIAL LINKS ---------- */
+    .socials{display:flex;gap:10px;justify-content:center}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;background:var(--glass);border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* ---------- GAME ---------- */
+    .game-area{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    canvas{width:100%;height:420px;border-radius:12px;background:linear-gradient(180deg, rgba(10,55,80,0.4), rgba(2,30,50,0.6));display:block}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:12px;border-radius:12px}
+    .score{font-size:20px;font-weight:700}
+    .controls button{margin-top:8px;width:100%;padding:8px;border-radius:8px;border:0}
+
+    /* ---------- FOOTER ---------- */
+    footer{margin-top:22px;text-align:center;opacity:0.9}
+
+    /* responsive */
+    @media(max-width:880px){header{grid-template-columns:1fr} .game-area{grid-template-columns:1fr} .avatar{width:200px;height:200px}}
+  </style>
+</head>
+<body>
+  <div class="sea" id="sea"></div>
+  <div class="wrap">
+    <header>
+      <div class="profile-card">
+        <div class="avatar" id="avatarConta
+        dominant-baseline='middle' text-anchor='middle' font-size='40' fill='white'>Ganti Foto Anda</text></svg>" alt="avatar"></div>
+        <div class="change-photo">
+          <input id="photoInput" type="file" accept="image/*" style="display:none">
+          <button class="btn" id="btnChange"></button>
+        </div>
+        <div class="meta">
+          <h1 id="nameField">Aloina Rananta Sembiring</h1>
+          <p id="titleField">TKJ bisa ngoding </p>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="card">
+          <div class="marquee"><p id="movingText">heloooo Welcome to website Aloina web ini adalah web pribadi aku dan ini munkin web portofolio aku dan aku masih belajar </p></div>
+          <div style="height:12px"></div>
+          <div class="verse" id="verse">"Tuhan adalah gembalaku; takkan kekurangan aku." — Mazmur 23:1</div>
+          <div style="height:12px"></div>
+          <div class="socials" id="socials">
+            <a href="#" data-href="https://www.instagram.com/aloina.rananta?igsh=MXI3dzh6bGs1cmdxMQ=="><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path stroke="currentColor" stroke-width="1.2" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="18.5" cy="5.5" r="0.5" fill="currentColor"/></svg>Instagram</a>
+            <a href="#" data-href="https://www.tiktok.com/@.....aiop?_r=1&_t=ZS-9120Qur0tUa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path stroke="currentColor" stroke-width="1.2" d="M23 4.5a10.9 10.9 0 0 1-3.14.86A4.48 4.48 0 0 0 22.43 3c-.88.52-1.86.9-2.9 1.11A4.48 4.48 0 0 0 16.1 3c-2.5 0-4.5 2.1-4.5 4.7 0 .36.04.7.12 1.03C7.7 8.6 4.07 6.7 1.64 3.7c-.4.7-.63 1.5-.63 2.36 0 1.62.82 3.04 2.07 3.88A4.4 4.4 0 0 1 1 9.3v.06c0 2.27 1.6 4.17 3.72 4.6-.39.1-.8.15-1.22.15-.3 0-.6-.03-.9-.08.6 1.86 2.36 3.2 4.44 3.24A9.013 9.013 0 0 1 0 19.5a12.73 12.73 0 0 0 6.9 2.02c8.28 0 12.82-7.06 12.82-13.18v-.6A9.2 9.2 0 0 0 23 4.5z"/></svg>Tiktok</a>
+            
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Haloooo aku seorang cewe kelas 11 yang bersekolah di SMK 1 telkom medan.... gppp ya gk ada foto soalnya kurang ngerti namanya juga baru belajar hheheh </h3>
+          <p contenteditable id="aboutMe" style="min-height:70px;outline:none">Aku punya hobi jajan dan masak serta aku suka nyanyi aku ini suka banget ngobrol walau kadang orang gak ngedengerin aku tetap ngorol dan aku ini suka bangaet sama makanan manis aku berasal dari saribudolok desa di simalungun dan di sana dingin bapak ku seorang mekanik dan mamak ku bidan</p>
+        </div>
+      </div>
+    </header>
+
+    <section style="margin-top:22px">
+      <div class="card game-area">
+        <canvas id="gameCanvas" width="800" height="420"></canvas>
+        <div class="panel">
+          <div class="score">Score: <span id="score">0</span></div>
+          <div style="height:8px"></div>
+          <div>Jatuhkan kail dengan klik/ketuk di area permainan. Tangkap ikan untuk skor!</div>
+          <div style="height:12px"></div>
+          <div class="controls">
+            <button id="btnReset" class="btn">Mulai Ulang</button>
+            <button id="btnAddFish" class="btn">Tambah Ikan</button>
+            <div style="height:8px"></div>
+            <label>Kecepatan Ikan: <input id="speedRange" type="range" min="0.5" max="3" value="1" step="0.1"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>Built with ❤️ — website Aloina anak tkj juga bisa ngoding ya gesss <code>index.html</code> </small>
+    </footer>
+  </div>
+
+  <script>
+    /* ----------------- BUBBLES GENERATOR ----------------- */
+    const sea = document.getElementById('sea');
+    function makeBubble(){
+      const b = document.createElement('div');
+      b.className='bubble';
+      const size = Math.random()*120 + 20;
+      b.style.width = size+'px'; b.style.height = size+'px';
+      b.style.left = Math.random()*100 + '%';
+      b.style.bottom = '-160px';
+      b.style.opacity = 0.2 + Math.random()*0.7;
+      b.style.transform = 'translateY(0)';
+      sea.appendChild(b);
+      const rise = 8000 + Math.random()*16000;
+      b.animate([
+        {transform: 'translateY(0) scale(0.8)', opacity: b.style.opacity},
+        {transform: 'translateY(-1200px) scale(1)', opacity: 0}
+      ],{duration:rise, easing:'linear'});
+      setTimeout(()=>b.remove(), rise);
+    }
+    // make bubbles regularly
+    setInterval(makeBubble, 700);
+    for(let i=0;i<8;i++) makeBubble();
+
+    /* ----------------- CHANGE PHOTO ----------------- */
+    const photoInput = document.getElementById('photoInput');
+    const btnChange = document.getElementById('btnChange');
+    const avatarImg = document.getElementById('avatarImg');
+    btnChange.addEventListener('click', ()=> photoInput.click());
+    photoInput.addEventListener('change', (e)=>{
+      const f = e.target.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = ()=> avatarImg.src = reader.result;
+      reader.readAsDataURL(f);
+    });
+
+    /* ----------------- SOCIAL LINKS SETUP ----------------- */
+    document.querySelectorAll('#socials a').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const url = a.getAttribute('data-href');
+        // open in new tab
+        window.open(url, '_blank');
+      })
+    });
+
+    /* ----------------- MOVING TEXT UPDATE (editable) ----------------- */
+    const movingText = document.getElementById('movingText');
+    movingText.contentEditable = true; // user can click to edit
+
+    /* ----------------- GAME: MEMANCING IKAN LUCUN ----------------- */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width, H = canvas.height;
+    let fishes = [];
+    let score = 0;
+    let hook = {x: W/2, y: -40, vy:0, active:false};
+    let fishSpeedMultiplier = 1;
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    class Fish{
+      constructor(){
+        this.r = rand(14,36);
+        this.x = rand(-40, W+40);
+        this.y = rand(40, H-100);
+        this.vx = (Math.random()<0.5? -1:1) * rand(0.5,1.6);
+        this.vx *= Math.random();
+        this.vx = this.vx || 0.7;
+        this.color = `hsl(${Math.floor(rand(160,320))}deg ${Math.floor(rand(60,90))}% ${Math.floor(rand(40,60))}%)`;
+        this.dir = this.vx>0?1:-1;
+        this.caught=false;
+      }
+      update(dt){
+        if(this.caught) return;
+        this.x += this.vx * fishSpeedMultiplier * dt;
+        if(this.x < -60) this.x = W+60;
+        if(this.x > W+60) this.x = -60;
+      }
+      draw(ctx){
+        // simple cute fish: body + tail + eye
+        ctx.save();
+        ctx.translate(this.x,this.y);
+        ctx.scale(this.dir,1);
+        // body
+        ctx.beginPath(); ctx.ellipse(0,0,this.r, this.r*0.6, 0,0,Math.PI*2);
+        ctx.fillStyle=this.color; ctx.fill();
+        // tail
+        ctx.beginPath(); ctx.moveTo(-this.r,0); ctx.lineTo(-this.r-12, -10); ctx.lineTo(-this.r-12, 10); ctx.closePath(); ctx.fill();
+        // eye
+        ctx.beginPath(); ctx.arc(this.r*0.35, -this.r*0.15, Math.max(2, this.r*0.12),0,Math.PI*2); ctx.fillStyle='white'; ctx.fill();
+        ctx.beginPath(); ctx.arc(this.r*0.38, -this.r*0.15, Math.max(1,this.r*0.06),0,Math.PI*2); ctx.fillStyle='black'; ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function spawnFish(n=1){ for(let i=0;i<n;i++) fishes.push(new Fish()); }
+    spawnFish(6);
+
+    let last = performance.now();
+    function frame(now){
+      const dt = Math.min(40, now-last)/16; last = now;
+      // update
+      fishes.forEach(f=>f.update(dt));
+      // hook physics
+      if(hook.active){ hook.vy += 0.3; hook.y += hook.vy; if(hook.y > H-20){ hook.vy *= -0.35; hook.y = H-20; }}
+      // collision
+      fishes.forEach((f,i)=>{
+        if(f.caught) return;
+        const dx = f.x - hook.x; const dy = f.y - hook.y; const dist = Math.hypot(dx,dy);
+        if(hook.active && hook.y>0 && dist < f.r+10){
+          // caught
+          f.caught = true; score += Math.round(10 + (40-f.r)); document.getElementById('score').textContent = score;
+          // make it follow hook then remove shortly
+          setTimeout(()=>{ fishes.splice(fishes.indexOf(f),1) }, 600);
+        }
+      });
+
+      // draw
+      ctx.clearRect(0,0,W,H);
+      // seabed gradient overlay
+      const g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(3,28,40,0.2)'); g.addColorStop(1,'rgba(0,10,20,0.6)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+      // draw fishes
+      fishes.forEach(f=>f.draw(ctx));
+
+      // draw hook
+      ctx.beginPath(); ctx.moveTo(hook.x, -30); ctx.lineTo(hook.x, hook.y-6); ctx.strokeStyle='rgba(255,255,255,0.7)'; ctx.lineWidth=2; ctx.stroke();
+      // hook head
+      ctx.beginPath(); ctx.arc(hook.x, hook.y, 6, 0, Math.PI*2); ctx.fillStyle='silver'; ctx.fill();
+      // draw small sparkles
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // canvas interactions
+    canvas.addEventListener('mousemove', (e)=>{
+      const rect = canvas.getBoundingClientRect(); hook.x = (e.clientX - rect.left) * (canvas.width/rect.width);
+    });
+    canvas.addEventListener('click', (e)=>{
+      // cast if not active
+      if(!hook.active){ hook.active=true; hook.y = -40; hook.vy = 4; }
+      else { // retract quickly
+        hook.vy = -6; hook.y = 40;
+      }
+    });
+
+    // buttons
+    document.getElementById('btnReset').addEventListener('click', ()=>{
+      fishes = []; spawnFish(6); score=0; document.getElementById('score').textContent=score;
+    });
+    document.getElementById('btnAddFish').addEventListener('click', ()=> spawnFish(1));
+    document.getElementById('speedRange').addEventListener('input', (e)=> fishSpeedMultiplier = Number(e.target.value));
+
+    // resize handling
+    window.addEventListener('resize', ()=>{
+      // scale canvas internal size
+      // keep logical size constant; we can recalc if needed
+    });
+
+    // minor polish: if hook goes too deep, retract
+    setInterval(()=>{
+      if(hook.y > H - 30 && hook.active){ hook.active=false; hook.vy=0; hook.y = -40; }
+    }, 2000);
+
+    // allow editing name/title/verse from page
+    document.getElementById('nameField').addEventListener('click', ()=>{ const t=prompt('Masukkan nama:', document.getElementById('nameField').textContent); if(t!==null) document.getElementById('nameField').textContent=t; })
+    document.getElementById('titleField').addEventListener('click', ()=>{ const t=prompt('Masukkan judul singkat:', document.getElementById('titleField').textContent); if(t!==null) document.getElementById('titleField').textContent=t; })
+    document.getElementById('verse').addEventListener('click', ()=>{ const t=prompt('Masukkan ayat favorit (sertakan referensi):', document.getElementById('verse').textContent); if(t!==null) document.getElementById('verse').textContent=t; })
+
+    // small touch: let user change social urls quickly
+    document.querySelectorAll('#socials a').forEach(a=>{
+      a.addEventListener('contextmenu', (ev)=>{
+        ev.preventDefault();
+        const current = a.getAttribute('data-href');
+        const n = prompt('Ganti tautan sosial (masukkan url lengkap) :', current);
+        if(n) a.setAttribute('data-href', n);
+      })
+    });
+
+  </script>
+</body>
+</html>
